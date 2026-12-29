@@ -1,0 +1,127 @@
+schema_version: "1.0"
+country_code: "DE"
+city_slug: "berlin"
+city_name: "Berlin"
+timezone: "Europe/Berlin"
+currency: "EUR"
+distance_unit: "km"
+center_lat: 52.5200
+center_lon: 13.4050
+city_zone_radius_km: 18.0
+metro_radius_km: 45.0
+
+airports:
+  - code: "BER"
+    name: "Berlin Brandenburg Airport"
+    center_lat: 52.3667
+    center_lon: 13.5033
+    radius_km: 3.0
+    pickup_surcharge: "2.00"
+    notes: "Official BER taxi ranks operate directly outside Terminal 1 and Terminal 2."
+
+transit_options:
+  - line_name: "FEX Airport Express / S9 (ABC)"
+    mode: "rail"
+    price: "4.70"
+    typical_duration_min: 32
+    frequency_min: 15
+    airport_code: "BER"
+    notes: "Standard VBB Berlin ABC ticket covers FEX Express, RE8, and S-Bahn from Terminal 1."
+  - line_name: "BVG U-Bahn / S-Bahn (Zone AB)"
+    mode: "metro"
+    price: "3.80"
+    typical_duration_min: 22
+    frequency_min: 5
+    notes: "Standard 2-hour single Berlin AB transit ticket."
+
+regulated_taxi:
+  authority_name: "Senatsverwaltung Berlin (Taxitarifordnung)"
+  flag_drop: "4.30"
+  included_distance_km: 0.0
+  t1_per_km: "2.80"
+  t2_per_km: "2.80"
+  waiting_per_hour: "36.00"
+  night_start_hour: 22
+  night_end_hour: 6
+  sunday_uses_night_tariff: false
+  holiday_uses_night_tariff: false
+  unified_city_zone: true
+  source_citation: "Berlin Taxitarifordnung regulated meter tariff"
+
+providers:
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "UberX"
+    vehicle_category: "economy"
+    base_fare: "3.50"
+    per_km: "1.90"
+    per_min: "0.35"
+    min_fare: "9.00"
+    booking_fee: "1.50"
+    airport_surcharge: "3.00"
+    peak_surge_low: "1.08"
+    peak_surge_high: "1.65"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.78
+
+  - provider_id: "bolt"
+    provider_name: "Bolt"
+    product_name: "Bolt"
+    vehicle_category: "economy"
+    base_fare: "3.20"
+    per_km: "1.80"
+    per_min: "0.32"
+    min_fare: "8.50"
+    booking_fee: "1.20"
+    airport_surcharge: "3.00"
+    peak_surge_low: "1.08"
+    peak_surge_high: "1.65"
+    offpeak_surge_low: "0.92"
+    offpeak_surge_high: "1.12"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.78
+
+  - provider_id: "freenow"
+    provider_name: "FREENOW"
+    product_name: "FREENOW Ride"
+    vehicle_category: "economy"
+    base_fare: "3.80"
+    per_km: "2.10"
+    per_min: "0.35"
+    min_fare: "9.50"
+    booking_fee: "1.50"
+    peak_surge_low: "1.05"
+    peak_surge_high: "1.50"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.12"
+    typical_eta_min: 5
+    features: ["cashless", "fixed_price", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.77
+
+  - provider_id: "taxi_eu"
+    provider_name: "taxi.eu"
+    product_name: "Berlin Regulated Taxi"
+    vehicle_category: "metered_taxi"
+    base_fare: "4.30"
+    per_km: "2.80"
+    per_min: "0.15"
+    min_fare: "10.00"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.08"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 5
+    features: ["meter_regulated", "cashless", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.85

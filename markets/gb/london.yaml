@@ -1,0 +1,163 @@
+schema_version: "1.0"
+country_code: "GB"
+city_slug: "london"
+city_name: "London"
+timezone: "Europe/London"
+currency: "GBP"
+distance_unit: "mi"
+center_lat: 51.5074
+center_lon: -0.1278
+city_zone_radius_km: 22.0
+metro_radius_km: 55.0
+
+airports:
+  - code: "LHR"
+    name: "London Heathrow Airport"
+    center_lat: 51.4700
+    center_lon: -0.4543
+    radius_km: 3.5
+    pickup_surcharge: "5.00"
+    notes: "Heathrow terminal drop-off/pickup charges apply to private hire vehicles."
+  - code: "LGW"
+    name: "London Gatwick Airport"
+    center_lat: 51.1537
+    center_lon: -0.1821
+    radius_km: 3.0
+    pickup_surcharge: "6.00"
+    notes: "Gatwick forecourt drop-off/pickup charges apply."
+
+transit_options:
+  - line_name: "Elizabeth Line / Piccadilly Tube"
+    mode: "rail"
+    price: "13.30"
+    typical_duration_min: 35
+    frequency_min: 10
+    airport_code: "LHR"
+    notes: "Contactless tap-in; Piccadilly Line is £5.60 (~50 min), Elizabeth Line £13.30 (~35 min)."
+  - line_name: "Thameslink / Southern Rail"
+    mode: "rail"
+    price: "14.50"
+    typical_duration_min: 35
+    frequency_min: 15
+    airport_code: "LGW"
+    notes: "Direct train to London Bridge / Victoria; cheaper than Gatwick Express."
+  - line_name: "TfL Underground (Zone 1–2)"
+    mode: "metro"
+    price: "2.90"
+    typical_duration_min: 24
+    frequency_min: 4
+    notes: "Pay-as-you-go contactless Tube fare."
+
+regulated_taxi:
+  authority_name: "Transport for London (TfL)"
+  flag_drop: "4.20"
+  included_distance_km: 0.25
+  t1_per_km: "2.45"
+  t2_per_km: "3.15"
+  waiting_per_hour: "42.00"
+  night_start_hour: 22
+  night_end_hour: 5
+  sunday_uses_night_tariff: true
+  holiday_uses_night_tariff: true
+  unified_city_zone: true
+  source_citation: "TfL London Taxi Tariffs 1–3 reference schedule"
+
+providers:
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "UberX"
+    vehicle_category: "economy"
+    base_fare: "3.00"
+    per_km: "1.35"
+    per_min: "0.28"
+    min_fare: "7.00"
+    booking_fee: "1.00"
+    airport_surcharge: "6.00"
+    peak_surge_low: "1.10"
+    peak_surge_high: "1.80"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.18"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.78
+
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "Uber Green"
+    vehicle_category: "eco_ev"
+    base_fare: "3.20"
+    per_km: "1.40"
+    per_min: "0.28"
+    min_fare: "7.50"
+    booking_fee: "1.00"
+    airport_surcharge: "6.00"
+    peak_surge_low: "1.10"
+    peak_surge_high: "1.75"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.18"
+    typical_eta_min: 5
+    features: ["eco", "cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.76
+
+  - provider_id: "bolt"
+    provider_name: "Bolt"
+    product_name: "Bolt"
+    vehicle_category: "economy"
+    base_fare: "2.80"
+    per_km: "1.28"
+    per_min: "0.26"
+    min_fare: "6.50"
+    booking_fee: "1.00"
+    airport_surcharge: "6.00"
+    peak_surge_low: "1.08"
+    peak_surge_high: "1.75"
+    offpeak_surge_low: "0.92"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.77
+
+  - provider_id: "freenow"
+    provider_name: "FREENOW"
+    product_name: "London Black Cab"
+    vehicle_category: "wheelchair"
+    base_fare: "4.20"
+    per_km: "2.45"
+    per_min: "0.35"
+    min_fare: "9.00"
+    booking_fee: "1.50"
+    night_multiplier: "1.28"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.15"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 5
+    features: ["wheelchair", "meter_regulated", "cashless", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.84
+
+  - provider_id: "addison_lee"
+    provider_name: "Addison Lee"
+    product_name: "Executive Standard"
+    vehicle_category: "comfort"
+    base_fare: "6.50"
+    per_km: "2.10"
+    per_min: "0.35"
+    min_fare: "15.00"
+    airport_surcharge: "8.00"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.15"
+    offpeak_surge_low: "0.98"
+    offpeak_surge_high: "1.08"
+    typical_eta_min: 8
+    features: ["fixed_price", "advance_booking", "flight_tracking", "cashless"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.80

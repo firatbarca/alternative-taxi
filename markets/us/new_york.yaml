@@ -1,0 +1,135 @@
+schema_version: "1.0"
+country_code: "US"
+city_slug: "new-york"
+city_name: "New York City"
+timezone: "America/New_York"
+currency: "USD"
+distance_unit: "mi"
+center_lat: 40.7128
+center_lon: -74.0060
+city_zone_radius_km: 24.0
+metro_radius_km: 55.0
+
+airports:
+  - code: "JFK"
+    name: "John F. Kennedy International Airport"
+    center_lat: 40.6413
+    center_lon: -73.7781
+    radius_km: 3.5
+    pickup_surcharge: "1.75"
+    flat_rate_to_center: "70.00"
+    notes: "NYC TLC Yellow Cab flat rate between JFK and Manhattan is $70 (+ tolls, tip, and $5 rush-hour surcharge)."
+  - code: "LGA"
+    name: "LaGuardia Airport"
+    center_lat: 40.7769
+    center_lon: -73.8740
+    radius_km: 2.5
+    pickup_surcharge: "5.00"
+    notes: "Metered fare plus $5.00 LaGuardia airport pickup surcharge."
+  - code: "EWR"
+    name: "Newark Liberty International Airport"
+    center_lat: 40.6895
+    center_lon: -74.1745
+    radius_km: 3.5
+    pickup_surcharge: "20.00"
+    notes: "Interstate NJ/NY crossing includes Hudson tunnel/bridge tolls and $20 Newark surcharge on NYC cabs."
+
+transit_options:
+  - line_name: "JFK AirTrain + Subway / LIRR"
+    mode: "rail"
+    price: "11.40"
+    typical_duration_min: 50
+    frequency_min: 10
+    airport_code: "JFK"
+    notes: "AirTrain ($8.50) + OMNY Subway ($2.90); LIRR to Penn Station takes ~35 min for ~$13.50."
+  - line_name: "Q70 LaGuardia Link + Subway"
+    mode: "bus"
+    price: "2.90"
+    typical_duration_min: 38
+    frequency_min: 10
+    airport_code: "LGA"
+    notes: "Free Q70 bus from LGA to Jackson Heights + $2.90 OMNY Subway transfer."
+  - line_name: "MTA Subway (OMNY Tap)"
+    mode: "metro"
+    price: "2.90"
+    typical_duration_min: 22
+    frequency_min: 5
+    notes: "Flat fare across NYC Subway and local buses via contactless tap."
+
+regulated_taxi:
+  authority_name: "NYC Taxi & Limousine Commission (TLC)"
+  flag_drop: "3.00"
+  included_distance_km: 0.32
+  t1_per_km: "2.18"
+  t2_per_km: "2.50"
+  waiting_per_hour: "42.00"
+  night_start_hour: 20
+  night_end_hour: 6
+  sunday_uses_night_tariff: false
+  holiday_uses_night_tariff: false
+  unified_city_zone: true
+  source_citation: "NYC TLC standard metered Yellow Cab fare schedule"
+
+providers:
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "UberX"
+    vehicle_category: "economy"
+    base_fare: "3.25"
+    per_km: "1.55"
+    per_min: "0.55"
+    min_fare: "10.00"
+    booking_fee: "3.50"
+    airport_surcharge: "5.00"
+    peak_surge_low: "1.10"
+    peak_surge_high: "1.85"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.18"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.78
+
+  - provider_id: "lyft"
+    provider_name: "Lyft"
+    product_name: "Lyft Standard"
+    vehicle_category: "economy"
+    base_fare: "3.15"
+    per_km: "1.50"
+    per_min: "0.52"
+    min_fare: "9.50"
+    booking_fee: "3.50"
+    airport_surcharge: "5.00"
+    peak_surge_low: "1.08"
+    peak_surge_high: "1.80"
+    offpeak_surge_low: "0.92"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.78
+
+  - provider_id: "curb"
+    provider_name: "Curb"
+    product_name: "NYC Yellow Cab (Upfront/Meter)"
+    vehicle_category: "metered_taxi"
+    base_fare: "3.00"
+    per_km: "2.18"
+    per_min: "0.45"
+    min_fare: "9.00"
+    booking_fee: "2.50"
+    airport_surcharge: "1.75"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.12"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 4
+    features: ["meter_regulated", "cashless", "wheelchair", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.84
+
+traveler_tips:
+  - "Yellow Cabs via Curb have no surge multipliers and often beat Uber/Lyft during rush hour or rain."

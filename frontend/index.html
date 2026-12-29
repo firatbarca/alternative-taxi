@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Compare ride-hailing and regulated taxi fares globally on an interactive map with Fair-Fare Shield protection.">
+  <meta name="theme-color" content="#0f766e">
+  <script nonce="{{CSP_NONCE}}">
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>Alternative Taxi Global — Live Fare Map</title>
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#offers-list">Skip to ride offers</a>
+
+  <!-- Live Admin Maintenance / Advisory Banner (shown only when configured in /admin) -->
+  <div id="maintenance-banner" class="maintenance-banner" role="status" hidden></div>
+
+  <div class="app-shell">
+    <!-- Left Floating Trip & Comparison Sheet -->
+    <aside class="side-sheet" aria-label="Trip planner and ride comparison">
+      <header class="sheet-header">
+        <div class="brand">
+          <img src="/static/icon.svg" alt="" width="32" height="32" class="brand-logo">
+          <div class="brand-text">
+            <span class="brand-title">Alternative Taxi</span>
+            <span class="brand-sub" id="market-status-sub">Global · Poland Pilot</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <label class="sr-only" for="city-select">Select City</label>
+          <select id="city-select" class="city-pill" aria-label="Select City"></select>
+        </div>
+      </header>
+
+      <!-- Clean Compact Route Card -->
+      <section class="search-section" aria-label="Route search">
+        <form id="route-form" class="route-form" novalidate>
+          <div class="inputs-card">
+            <div class="input-line autocomplete-wrap">
+              <span class="dot dot-pickup" aria-hidden="true"></span>
+              <label class="sr-only" for="origin-input">Pickup location</label>
+              <input
+                id="origin-input"
+                name="origin"
+                type="text"
+                autocomplete="off"
+                required
+                minlength="2"
+                maxlength="500"
+                placeholder="Pickup address or tap map…"
+              >
+              <button type="button" class="mini-icon-btn" id="gps-btn" title="Use my current location" aria-label="Use my current location">
+                ◎
+              </button>
+              <ul class="suggestions" id="origin-suggestions" role="listbox" aria-label="Pickup suggestions" hidden></ul>
+            </div>
+
+            <div class="input-divider">
+              <button type="button" class="swap-pill" id="swap-btn" title="Swap pickup and destination" aria-label="Swap pickup and destination">
+                ⇅
+              </button>
+            </div>
+
+            <div class="input-line autocomplete-wrap">
+              <span class="dot dot-dropoff" aria-hidden="true"></span>
+              <label class="sr-only" for="destination-input">Destination</label>
+              <input
+                id="destination-input"
+                name="destination"
+                type="text"
+                autocomplete="off"
+                required
+                minlength="2"
+                maxlength="500"
+                placeholder="Where to? (e.g. Airport, station…)"
+              >
+              <ul class="suggestions" id="destination-suggestions" role="listbox" aria-label="Destination suggestions" hidden></ul>
+            </div>
+          </div>
+
+          <div class="preset-row" id="preset-strip" role="group" aria-label="Popular routes"></div>
+
+          <!-- Progressive disclosure for secondary trip options -->
+          <details class="options-disclosure" id="options-disclosure">
+            <summary id="options-summary">Now · Local currency · 1 passenger</summary>
+            <div class="options-grid">
+              <div class="field">
+                <label for="time-scenario">Tariff Time</label>
+                <select id="time-scenario" name="time_scenario">
+                  <option value="now">Now (Current Local Time)</option>
+                  <option value="weekday_day">Weekday Daytime (T1)</option>
+                  <option value="late_night">Late Night 23:30 (T2/T4)</option>
+                  <option value="holiday">Public Holiday</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="currency-select">Display Currency</label>
+                <select id="currency-select" name="display_currency">
+                  <option value="">Local Currency</option>
+                  <option value="PLN">PLN (zł)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="AED">AED</option>
+                  <option value="JPY">JPY (¥)</option>
+                  <option value="TRY">TRY (₺)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="passengers-input">Passengers</label>
+                <input id="passengers-input" name="passengers" type="number" min="1" max="16" value="1">
+              </div>
+            </div>
+          </details>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-compare" id="compare-btn">
+            Compare Rides
+          </button>
+        </form>
+      </section>
+
+      <!-- Compact Fair-Fare Shield Bar -->
+      <section class="shield-strip" id="shield-banner" hidden aria-label="Fair-Fare Shield">
+        <div class="shield-top">
+          <div class="shield-label-wrap">
+            <span class="shield-badge-icon" aria-hidden="true">🛡</span>
+            <div>
+              <strong class="shield-heading">Fair-Fare Shield</strong>
+              <span class="shield-sub" id="shield-tariff-sub"></span>
+            </div>
+          </div>
+          <span class="shield-max-pill" id="shield-cap-pill"></span>
+        </div>
+        <details class="shield-details">
+          <summary>Why this cap matters &amp; airport rules</summary>
+          <p class="shield-advisory" id="shield-advisory"></p>
+          <div class="shield-tags" id="shield-meta"></div>
+        </details>
+      </section>
+
+      <!-- Public Transit / Airport Express Benchmark Card -->
+      <section class="transit-strip" id="transit-strip" hidden aria-label="Public transit alternative"></section>
+
+      <!-- Clean Filter & Sort Strip -->
+      <div class="controls-strip">
+        <div class="filter-scroll" id="filter-chips" role="group" aria-label="Ride filters">
+          <button type="button" class="chip" data-feature="eco" aria-pressed="false">⚡ Eco</button>
+          <button type="button" class="chip" data-feature="female_driver" aria-pressed="false">♀ Women</button>
+          <button type="button" class="chip" data-feature="pet_friendly" aria-pressed="false">🐾 Pets</button>
+          <button type="button" class="chip" data-feature="wheelchair" aria-pressed="false">♿ Accessible</button>
+          <button type="button" class="chip" data-feature="fixed_price" aria-pressed="false">🔒 Fixed</button>
+          <button type="button" class="chip" data-feature="meter_regulated" aria-pressed="false">🚕 Metered</button>
+        </div>
+
+        <div class="sort-row">
+          <span id="results-count" class="results-count">Loading rides…</span>
+          <label class="sr-only" for="sort-select">Sort rides</label>
+          <select id="sort-select" class="sort-select" aria-label="Sort rides">
+            <option value="price">Cheapest</option>
+            <option value="eta">Fastest ETA</option>
+            <option value="value">Best Value</option>
+            <option value="preference">Preferred</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Scrollable Offer Results -->
+      <section id="offers-list" class="offers-list" aria-live="polite" aria-label="Ride offers"></section>
+    </aside>
+
+    <!-- Full-Bleed Interactive Map Stage -->
+    <main class="map-stage" aria-label="Interactive route map">
+      <div id="map" class="leaflet-host"></div>
+
+      <!-- Floating Top-Left Route Telemetry Pill -->
+      <div class="map-overlay map-top-left">
+        <div class="route-pill" id="route-telemetry-pill">
+          <span class="telemetry-dot" aria-hidden="true"></span>
+          <span id="route-telemetry">Select a route or click the map</span>
+        </div>
+      </div>
+
+      <!-- Floating Top-Right Utility Controls -->
+      <div class="map-overlay map-top-right">
+        <button type="button" class="map-fab" id="open-prefs-btn" title="Preferences & Privacy">
+          ⚙ Settings
+        </button>
+        <a class="map-fab map-fab-admin" href="/admin" title="Administrator Dashboard">
+          ⌘ Admin
+        </a>
+      </div>
+
+      <!-- Floating Bottom-Center Interactive Pin Mode Bar -->
+      <div class="map-overlay map-bottom-center" role="toolbar" aria-label="Map tools">
+        <button type="button" class="map-tool" id="pin-pickup-btn" aria-pressed="false">
+          <span class="dot dot-pickup" aria-hidden="true"></span> Pin Pickup
+        </button>
+        <button type="button" class="map-tool" id="pin-dropoff-btn" aria-pressed="false">
+          <span class="dot dot-dropoff" aria-hidden="true"></span> Pin Dropoff
+        </button>
+        <button type="button" class="map-tool" id="toggle-zones-btn" aria-pressed="true">
+          Zones
+        </button>
+        <button type="button" class="map-tool" id="recenter-btn">
+          Fit
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Native Modal Dialog: Preferences, Theme & Privacy (GDPR) -->
+  <dialog id="preferences-dialog" closedby="any" aria-labelledby="prefs-title">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <h1 id="prefs-title">Settings &amp; Privacy</h1>
+        <form method="dialog">
+          <button type="submit" value="cancel" class="mini-icon-btn" aria-label="Close settings">✕</button>
+        </form>
+      </div>
+
+      <form id="preferences-form" class="dialog-form">
+        <fieldset class="theme-fieldset">
+          <legend>Appearance</legend>
+          <div class="segmented" role="radiogroup" aria-label="Color scheme">
+            <label>
+              <input type="radio" name="theme_mode" value="system" checked>
+              <span id="theme-system-label">System</span>
+            </label>
+            <label>
+              <input type="radio" name="theme_mode" value="light">
+              <span>Light</span>
+            </label>
+            <label>
+              <input type="radio" name="theme_mode" value="dark">
+              <span>Dark</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="pref-currency">Default Display Currency</label>
+          <select id="pref-currency" name="display_currency">
+            <option value="EUR">EUR (€)</option>
+            <option value="PLN">PLN (zł)</option>
+            <option value="USD">USD ($)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="AED">AED</option>
+            <option value="JPY">JPY (¥)</option>
+            <option value="TRY">TRY (₺)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="pref-home">Home Address (Encrypted at Rest)</label>
+          <input id="pref-home" name="home_address" type="text" maxlength="500" placeholder="Optional — stored encrypted via OS Keyring">
+        </div>
+
+        <div class="field">
+          <label for="pref-work">Work Address (Encrypted at Rest)</label>
+          <input id="pref-work" name="work_address" type="text" maxlength="500" placeholder="Optional — stored encrypted via OS Keyring">
+        </div>
+
+        <div class="field">
+          <label for="pref-providers">Preferred Providers (comma-separated)</label>
+          <input id="pref-providers" name="preferred_providers" type="text" placeholder="bolt, itaxi, uber, ecocar">
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-danger-ghost" id="erase-prefs-btn">Erase Data (GDPR)</button>
+          <div class="dialog-actions-right">
+            <button type="button" class="btn btn-ghost" id="cancel-prefs-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary" autofocus>Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Anonymous Fare Calibration -->
+  <dialog id="calibration-dialog" closedby="any" aria-labelledby="cal-title">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <h1 id="cal-title">Report Actual Fare</h1>
+        <form method="dialog">
+          <button type="submit" value="cancel" class="mini-icon-btn" aria-label="Close">✕</button>
+        </form>
+      </div>
+      <p class="dialog-lead">
+        Help keep estimates accurate. Only a coarse neighborhood geohash and price are saved — never your exact address or identity.
+      </p>
+      <form id="calibration-form" class="dialog-form">
+        <input type="hidden" id="cal-provider-id" name="provider_id">
+        <div class="field">
+          <label for="cal-provider-label">Provider</label>
+          <input id="cal-provider-label" type="text" readonly>
+        </div>
+        <div class="field">
+          <label for="cal-amount">Amount Paid (<span id="cal-currency-label">PLN</span>)</label>
+          <input id="cal-amount" name="paid_amount" type="number" step="0.01" min="0.50" required autofocus>
+        </div>
+        <div class="dialog-actions">
+          <span></span>
+          <div class="dialog-actions-right">
+            <button type="button" class="btn btn-ghost" id="cancel-cal-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script nonce="{{CSP_NONCE}}" src="/static/vendor/leaflet/leaflet.js"></script>
+  <script type="module" nonce="{{CSP_NONCE}}" src="/static/app.js"></script>
+</body>
+</html>

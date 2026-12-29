@@ -1,0 +1,122 @@
+schema_version: "1.0"
+country_code: "IT"
+city_slug: "rome"
+city_name: "Rome"
+timezone: "Europe/Rome"
+currency: "EUR"
+distance_unit: "km"
+center_lat: 41.9028
+center_lon: 12.4964
+city_zone_radius_km: 13.0
+metro_radius_km: 45.0
+
+airports:
+  - code: "FCO"
+    name: "Rome Fiumicino Leonardo da Vinci Airport"
+    center_lat: 41.8003
+    center_lon: 12.2389
+    radius_km: 3.5
+    pickup_surcharge: "0.00"
+    flat_rate_to_center: "55.00"
+    notes: "Official Roma Capitale fixed rate inside Aurelian Walls is €55 (luggage included)."
+  - code: "CIA"
+    name: "Rome Ciampino Airport"
+    center_lat: 41.7994
+    center_lon: 12.5949
+    radius_km: 2.5
+    pickup_surcharge: "0.00"
+    flat_rate_to_center: "40.00"
+    notes: "Official Roma Capitale fixed rate inside Aurelian Walls is €40."
+
+transit_options:
+  - line_name: "Leonardo Express Train"
+    mode: "rail"
+    price: "14.00"
+    typical_duration_min: 32
+    frequency_min: 15
+    airport_code: "FCO"
+    notes: "Non-stop airport train from Fiumicino directly to Roma Termini."
+  - line_name: "ATAC Metro / Bus (BIT 100-min)"
+    mode: "metro"
+    price: "1.50"
+    typical_duration_min: 24
+    frequency_min: 6
+    notes: "Contactless Tap&Go accepted on Rome Metro A/B/C and buses."
+
+regulated_taxi:
+  authority_name: "Roma Capitale"
+  flag_drop: "3.50"
+  included_distance_km: 0.0
+  t1_per_km: "1.30"
+  t2_per_km: "1.60"
+  t3_per_km: "1.90"
+  t4_per_km: "2.10"
+  waiting_per_hour: "32.00"
+  night_start_hour: 22
+  night_end_hour: 6
+  sunday_uses_night_tariff: true
+  holiday_uses_night_tariff: true
+  unified_city_zone: false
+  source_citation: "Roma Capitale municipal taxi tariff table"
+
+providers:
+  - provider_id: "freenow"
+    provider_name: "FREENOW"
+    product_name: "Rome White Taxi"
+    vehicle_category: "metered_taxi"
+    base_fare: "3.50"
+    per_km: "1.35"
+    per_min: "0.35"
+    min_fare: "9.00"
+    booking_fee: "2.00"
+    night_multiplier: "1.30"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.18"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.08"
+    typical_eta_min: 6
+    features: ["meter_regulated", "cashless", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.82
+
+  - provider_id: "ittaxi"
+    provider_name: "itTaxi"
+    product_name: "itTaxi Official"
+    vehicle_category: "metered_taxi"
+    base_fare: "3.50"
+    per_km: "1.30"
+    per_min: "0.35"
+    min_fare: "9.00"
+    night_multiplier: "1.30"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.15"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 6
+    features: ["meter_regulated", "cashless", "pet_friendly", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.83
+
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "Uber Black / Taxi"
+    vehicle_category: "comfort"
+    base_fare: "6.00"
+    per_km: "1.95"
+    per_min: "0.45"
+    min_fare: "15.00"
+    booking_fee: "2.00"
+    peak_surge_low: "1.05"
+    peak_surge_high: "1.55"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 7
+    features: ["cashless", "fixed_price", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.76
+
+traveler_tips:
+  - "Official Rome taxis are white with 'TAXI' roof signs and city crests on front doors; all must accept card payment."

@@ -1,0 +1,175 @@
+schema_version: "1.0"
+country_code: "PL"
+city_slug: "krakow"
+city_name: "Kraków"
+timezone: "Europe/Warsaw"
+currency: "PLN"
+distance_unit: "km"
+center_lat: 50.0647
+center_lon: 19.9450
+city_zone_radius_km: 10.5
+metro_radius_km: 40.0
+
+airports:
+  - code: "KRK"
+    name: "Kraków John Paul II International Airport (Balice)"
+    center_lat: 50.0777
+    center_lon: 19.7848
+    radius_km: 2.5
+    pickup_surcharge: "0.00"
+    flat_rate_to_center: "109.00"
+    notes: "Balice Airport lies outside Zone I; regulated street taxis switch to Zone II (T3/T4) outside city limits."
+
+transit_options:
+  - line_name: "SKA1 Airport Rail (Koleje Małopolskie)"
+    mode: "rail"
+    price: "17.00"
+    typical_duration_min: 17
+    frequency_min: 30
+    airport_code: "KRK"
+    notes: "Fast direct train from Balice Airport terminal to Kraków Główny."
+  - line_name: "MPK Tram / Bus (20–60 min)"
+    mode: "tram"
+    price: "6.00"
+    typical_duration_min: 22
+    frequency_min: 8
+    notes: "Standard Kraków Zone I municipal tram & bus ticket."
+
+regulated_taxi:
+  authority_name: "Rada Miasta Krakowa"
+  flag_drop: "9.00"
+  included_distance_km: 0.2
+  t1_per_km: "4.00"
+  t2_per_km: "6.00"
+  t3_per_km: "8.00"
+  t4_per_km: "12.00"
+  waiting_per_hour: "55.00"
+  night_start_hour: 22
+  night_end_hour: 6
+  sunday_uses_night_tariff: true
+  holiday_uses_night_tariff: true
+  unified_city_zone: false
+  source_citation: "Kraków City Council Zone I / Zone II maximum taxi tariff resolution"
+
+providers:
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "UberX"
+    vehicle_category: "economy"
+    base_fare: "4.50"
+    per_km: "2.00"
+    per_min: "0.40"
+    min_fare: "13.00"
+    booking_fee: "2.00"
+    airport_surcharge: "8.00"
+    peak_surge_low: "1.10"
+    peak_surge_high: "1.75"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.78
+
+  - provider_id: "bolt"
+    provider_name: "Bolt"
+    product_name: "Bolt"
+    vehicle_category: "economy"
+    base_fare: "4.00"
+    per_km: "1.85"
+    per_min: "0.38"
+    min_fare: "12.00"
+    booking_fee: "2.00"
+    airport_surcharge: "7.00"
+    peak_surge_low: "1.08"
+    peak_surge_high: "1.70"
+    offpeak_surge_low: "0.92"
+    offpeak_surge_high: "1.12"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.78
+
+  - provider_id: "freenow"
+    provider_name: "FREENOW"
+    product_name: "FREENOW Taxi"
+    vehicle_category: "metered_taxi"
+    base_fare: "6.00"
+    per_km: "2.40"
+    per_min: "0.40"
+    min_fare: "15.00"
+    booking_fee: "2.00"
+    airport_surcharge: "7.00"
+    peak_surge_low: "1.05"
+    peak_surge_high: "1.50"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 5
+    features: ["cashless", "fixed_price", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.76
+
+  - provider_id: "itaxi"
+    provider_name: "iTaxi"
+    product_name: "iTaxi Standard"
+    vehicle_category: "metered_taxi"
+    base_fare: "9.00"
+    per_km: "3.20"
+    per_min: "0.20"
+    min_fare: "16.00"
+    night_multiplier: "1.50"
+    out_of_zone_multiplier: "1.50"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.12"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 6
+    features: ["cashless", "advance_booking", "meter_regulated"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.80
+
+  - provider_id: "taxi_polska"
+    provider_name: "Taxi Polska"
+    product_name: "Taxi Polska Van"
+    vehicle_category: "xl_van"
+    base_fare: "9.00"
+    per_km: "3.60"
+    per_min: "0.20"
+    min_fare: "22.00"
+    night_multiplier: "1.50"
+    out_of_zone_multiplier: "1.50"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.10"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 8
+    features: ["pet_friendly", "foreign_language_driver", "wheelchair", "advance_booking", "cashless"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.76
+
+  - provider_id: "optitaxi"
+    provider_name: "OptiTaxi"
+    product_name: "OptiTaxi Standard"
+    vehicle_category: "economy"
+    base_fare: "8.00"
+    per_km: "2.80"
+    per_min: "0.20"
+    min_fare: "15.00"
+    night_multiplier: "1.45"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.10"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 7
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.75
+
+traveler_tips:
+  - "Trips to/from Kraków Airport (KRK) cross Zone I into Zone II; verify fixed price before boarding."

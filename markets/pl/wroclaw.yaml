@@ -1,0 +1,147 @@
+schema_version: "1.0"
+country_code: "PL"
+city_slug: "wroclaw"
+city_name: "Wrocław"
+timezone: "Europe/Warsaw"
+currency: "PLN"
+distance_unit: "km"
+center_lat: 51.1079
+center_lon: 17.0385
+city_zone_radius_km: 12.0
+metro_radius_km: 40.0
+
+airports:
+  - code: "WRO"
+    name: "Copernicus Airport Wrocław"
+    center_lat: 51.1027
+    center_lon: 16.8858
+    radius_km: 2.5
+    pickup_surcharge: "0.00"
+    notes: "Located within Wrocław city limits (~10km west of Rynek)."
+
+transit_options:
+  - line_name: "MPK Bus 106 / 129 (Airport Line)"
+    mode: "bus"
+    price: "4.60"
+    typical_duration_min: 32
+    frequency_min: 15
+    airport_code: "WRO"
+    notes: "Direct municipal bus to Dworzec Główny; tap contactless card onboard."
+  - line_name: "MPK Wrocław Tram / Bus"
+    mode: "tram"
+    price: "4.60"
+    typical_duration_min: 22
+    frequency_min: 7
+    notes: "Single urban ride ticket via onboard contactless validator."
+
+regulated_taxi:
+  authority_name: "Rada Miejska Wrocławia / ZTP"
+  flag_drop: "9.00"
+  included_distance_km: 1.0
+  t1_per_km: "4.00"
+  t2_per_km: "6.00"
+  t3_per_km: "8.00"
+  t4_per_km: "12.00"
+  waiting_per_hour: "45.00"
+  night_start_hour: 22
+  night_end_hour: 6
+  sunday_uses_night_tariff: true
+  holiday_uses_night_tariff: true
+  unified_city_zone: false
+  source_citation: "Wrocław municipal maximum taxi tariff resolution (wroclaw.pl)"
+
+providers:
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "UberX"
+    vehicle_category: "economy"
+    base_fare: "4.50"
+    per_km: "1.95"
+    per_min: "0.40"
+    min_fare: "13.00"
+    booking_fee: "2.00"
+    peak_surge_low: "1.08"
+    peak_surge_high: "1.65"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.77
+
+  - provider_id: "bolt"
+    provider_name: "Bolt"
+    product_name: "Bolt"
+    vehicle_category: "economy"
+    base_fare: "4.00"
+    per_km: "1.85"
+    per_min: "0.38"
+    min_fare: "12.00"
+    booking_fee: "2.00"
+    peak_surge_low: "1.08"
+    peak_surge_high: "1.65"
+    offpeak_surge_low: "0.92"
+    offpeak_surge_high: "1.12"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.77
+
+  - provider_id: "freenow"
+    provider_name: "FREENOW"
+    product_name: "FREENOW Lite"
+    vehicle_category: "economy"
+    base_fare: "5.00"
+    per_km: "2.15"
+    per_min: "0.42"
+    min_fare: "14.00"
+    booking_fee: "2.00"
+    peak_surge_low: "1.05"
+    peak_surge_high: "1.50"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.12"
+    typical_eta_min: 5
+    features: ["cashless", "fixed_price", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.75
+
+  - provider_id: "itaxi"
+    provider_name: "iTaxi"
+    product_name: "iTaxi Standard"
+    vehicle_category: "metered_taxi"
+    base_fare: "9.00"
+    per_km: "3.20"
+    per_min: "0.20"
+    min_fare: "16.00"
+    night_multiplier: "1.50"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.10"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 6
+    features: ["cashless", "advance_booking", "meter_regulated"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.80
+
+  - provider_id: "mojataxi"
+    provider_name: "MojaTaxi"
+    product_name: "MojaTaxi Fixed"
+    vehicle_category: "economy"
+    base_fare: "7.50"
+    per_km: "2.75"
+    per_min: "0.15"
+    min_fare: "15.00"
+    night_multiplier: "1.40"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.08"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 8
+    features: ["fixed_price", "cashless"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.74

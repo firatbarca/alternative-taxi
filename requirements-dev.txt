@@ -1,0 +1,16 @@
+-r requirements.txt
+
+# Test runner & async test support
+pytest==9.2.0
+pytest-asyncio==1.5.0
+
+# Security auditing & static analysis
+bandit==1.9.4
+pip-audit==2.10.1
+
+# Static type checking & stubs
+mypy==2.5.0
+types-pyyaml==6.0.12.20261226
+
+# Fast Python linter
+ruff==0.17.8

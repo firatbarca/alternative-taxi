@@ -1,0 +1,38 @@
+# Web framework & ASGI server — async I/O for concurrent global provider aggregation
+fastapi==0.170.1
+uvicorn[standard]==0.58.0
+
+# Async HTTP client — strict TLS verification, explicit timeouts, SSRF guards
+httpx==0.29.0
+
+# Strict data validation, Decimal money handling, and fail-fast environment settings
+pydantic==2.14.4
+pydantic-settings==2.16.4
+
+# Parameterised ORM database layer and schema migrations
+sqlalchemy==2.1.10
+alembic==1.20.1
+
+# Authenticated encryption at rest (Fernet / AES-128-CBC + HMAC-SHA256)
+cryptography==51.0.1
+
+# OS-native secret storage (Keychain / Keystore / Secret Service / DPAPI) for local mode
+keyring==25.7.0
+
+# Environment file loading for local/self-hosted mode
+python-dotenv==1.2.5
+
+# OS-appropriate user app data directories (never store DB in repo root)
+platformdirs==4.16.0
+
+# Declarative global Market Pack parsing (safe_load only)
+pyyaml==6.0.5
+
+# Country & regional public holiday calendars (100+ countries) for tariff calculations
+holidays==0.111
+
+# Planar geofencing for city zones, out-of-town boundaries, and airport polygons
+shapely==2.2.0
+
+# Structured JSON logging with automatic PII scrubbing
+structlog==26.1.0

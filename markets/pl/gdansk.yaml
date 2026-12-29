@@ -1,0 +1,147 @@
+schema_version: "1.0"
+country_code: "PL"
+city_slug: "gdansk"
+city_name: "Gdańsk (Tricity)"
+timezone: "Europe/Warsaw"
+currency: "PLN"
+distance_unit: "km"
+center_lat: 54.3520
+center_lon: 18.6466
+city_zone_radius_km: 13.0
+metro_radius_km: 42.0
+
+airports:
+  - code: "GDN"
+    name: "Gdańsk Lech Wałęsa Airport"
+    center_lat: 54.3776
+    center_lon: 18.4662
+    radius_km: 2.5
+    pickup_surcharge: "0.00"
+    notes: "Located in Gdańsk Rębiechowo (~14km from Old Town and Sopot)."
+
+transit_options:
+  - line_name: "PKM Airport Rail (Gdańsk Wrzeszcz)"
+    mode: "rail"
+    price: "6.50"
+    typical_duration_min: 25
+    frequency_min: 20
+    airport_code: "GDN"
+    notes: "Direct regional train linking Gdańsk Airport to Wrzeszcz & Gdynia."
+  - line_name: "ZTM Gdańsk Tram / Bus"
+    mode: "tram"
+    price: "4.80"
+    typical_duration_min: 24
+    frequency_min: 8
+    notes: "Standard single-ride Tricity municipal transit ticket."
+
+regulated_taxi:
+  authority_name: "Rada Miasta Gdańska"
+  flag_drop: "9.00"
+  included_distance_km: 0.0
+  t1_per_km: "4.00"
+  t2_per_km: "6.00"
+  t3_per_km: "8.00"
+  t4_per_km: "12.00"
+  waiting_per_hour: "50.00"
+  night_start_hour: 22
+  night_end_hour: 6
+  sunday_uses_night_tariff: true
+  holiday_uses_night_tariff: true
+  unified_city_zone: false
+  source_citation: "Gdańsk / Tricity municipal maximum taxi tariff resolution"
+
+providers:
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "UberX"
+    vehicle_category: "economy"
+    base_fare: "4.50"
+    per_km: "2.00"
+    per_min: "0.42"
+    min_fare: "13.50"
+    booking_fee: "2.00"
+    peak_surge_low: "1.08"
+    peak_surge_high: "1.70"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.77
+
+  - provider_id: "bolt"
+    provider_name: "Bolt"
+    product_name: "Bolt"
+    vehicle_category: "economy"
+    base_fare: "4.00"
+    per_km: "1.90"
+    per_min: "0.40"
+    min_fare: "12.50"
+    booking_fee: "2.00"
+    peak_surge_low: "1.08"
+    peak_surge_high: "1.65"
+    offpeak_surge_low: "0.92"
+    offpeak_surge_high: "1.12"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.77
+
+  - provider_id: "freenow"
+    provider_name: "FREENOW"
+    product_name: "FREENOW Lite"
+    vehicle_category: "economy"
+    base_fare: "5.50"
+    per_km: "2.20"
+    per_min: "0.42"
+    min_fare: "14.50"
+    booking_fee: "2.00"
+    peak_surge_low: "1.05"
+    peak_surge_high: "1.50"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.12"
+    typical_eta_min: 5
+    features: ["cashless", "fixed_price", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.75
+
+  - provider_id: "ecocar"
+    provider_name: "EcoCar"
+    product_name: "EcoCar Tricity Hybrid"
+    vehicle_category: "eco_ev"
+    base_fare: "8.00"
+    per_km: "3.10"
+    per_min: "0.20"
+    min_fare: "16.00"
+    night_multiplier: "1.50"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.10"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 7
+    features: ["eco", "cashless", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.80
+
+  - provider_id: "itaxi"
+    provider_name: "iTaxi"
+    product_name: "iTaxi Standard"
+    vehicle_category: "metered_taxi"
+    base_fare: "9.00"
+    per_km: "3.30"
+    per_min: "0.20"
+    min_fare: "16.00"
+    night_multiplier: "1.50"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.10"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 6
+    features: ["cashless", "advance_booking", "meter_regulated"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.79

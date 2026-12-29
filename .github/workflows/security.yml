@@ -1,0 +1,45 @@
+name: Security checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check .env not committed
+        run: |
+          if git ls-files | grep -q '\.env$'; then
+            echo "ERROR: .env file is tracked by git"
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies for audits
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Secret scan (filesystem)
+        run: >-
+          docker run --rm -v "$PWD:/repo:ro"
+          ghcr.io/trufflesecurity/trufflehog:3.101.0
+          filesystem /repo --results=verified,unknown --fail --no-update
+
+      - name: Audit dependencies for CVEs
+        run: pip-audit -r requirements.txt
+
+      - name: Static security analysis
+        run: bandit -r backend/ shared/ -ll -ii --exclude backend/db/migrations
+
+      - name: Type checking
+        run: mypy backend/ shared/ --strict
+
+      - name: Lint
+        run: ruff check backend/ shared/ tests/

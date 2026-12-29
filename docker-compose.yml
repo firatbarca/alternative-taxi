@@ -1,0 +1,73 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-alt_taxi}
+      POSTGRES_USER: ${POSTGRES_USER:-alt_taxi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deployment environment}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-alt_taxi} -d ${POSTGRES_DB:-alt_taxi}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - internal
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      APP_MODE: cloud
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8000
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://app.alternative-taxi.example}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-alt_taxi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-alt_taxi}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Set KMS-managed Fernet ENCRYPTION_KEY}
+      WATCH_PAIRING_TOKEN: ${WATCH_PAIRING_TOKEN:?Set 32+ char WATCH_PAIRING_TOKEN}
+      # Optional: the admin control plane stays disabled when this is empty
+      ADMIN_API_TOKEN: ${ADMIN_API_TOKEN:-}
+      NOMINATIM_CONTACT_EMAIL: ${NOMINATIM_CONTACT_EMAIL:?Set NOMINATIM_CONTACT_EMAIL}
+      MOZIO_API_KEY: ${MOZIO_API_KEY:-}
+      MOZIO_BASE_URL: ${MOZIO_BASE_URL:-https://api-testing.mozio.com}
+      OFFLINE_MODE: ${OFFLINE_MODE:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - internal
+
+volumes:
+  pgdata:
+
+networks:
+  internal:
+    driver: bridge

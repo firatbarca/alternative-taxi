@@ -1,0 +1,167 @@
+schema_version: "1.0"
+country_code: "FR"
+city_slug: "paris"
+city_name: "Paris"
+timezone: "Europe/Paris"
+currency: "EUR"
+distance_unit: "km"
+center_lat: 48.8566
+center_lon: 2.3522
+city_zone_radius_km: 12.0
+metro_radius_km: 48.0
+
+airports:
+  - code: "CDG"
+    name: "Paris Charles de Gaulle Airport"
+    center_lat: 49.0097
+    center_lon: 2.5479
+    radius_km: 4.0
+    pickup_surcharge: "0.00"
+    flat_rate_to_center: "56.00"
+    notes: "Official Parisian taxi flat rate: €56 Right Bank / €65 Left Bank (all-inclusive)."
+  - code: "ORY"
+    name: "Paris Orly Airport"
+    center_lat: 48.7262
+    center_lon: 2.3652
+    radius_km: 3.0
+    pickup_surcharge: "0.00"
+    flat_rate_to_center: "36.00"
+    notes: "Official Parisian taxi flat rate: €36 Left Bank / €44 Right Bank."
+
+transit_options:
+  - line_name: "RER B Airport Rail"
+    mode: "rail"
+    price: "13.00"
+    typical_duration_min: 35
+    frequency_min: 10
+    airport_code: "CDG"
+    notes: "Direct rail link from CDG Terminal 2/3 to Gare du Nord & Châtelet–Les Halles."
+  - line_name: "Metro Line 14 (Direct to Orly)"
+    mode: "metro"
+    price: "13.00"
+    typical_duration_min: 25
+    frequency_min: 4
+    airport_code: "ORY"
+    notes: "Automated express metro directly from Orly terminal into central Paris."
+  - line_name: "RATP Metro / RER (Single)"
+    mode: "metro"
+    price: "2.50"
+    typical_duration_min: 22
+    frequency_min: 4
+    notes: "Flat Île-de-France Metro/RER single ticket."
+
+regulated_taxi:
+  authority_name: "Préfecture de Police de Paris"
+  flag_drop: "4.40"
+  included_distance_km: 0.0
+  t1_per_km: "1.27"
+  t2_per_km: "1.56"
+  t3_per_km: "1.56"
+  t4_per_km: "1.69"
+  waiting_per_hour: "41.76"
+  night_start_hour: 19
+  night_end_hour: 7
+  sunday_uses_night_tariff: true
+  holiday_uses_night_tariff: true
+  unified_city_zone: false
+  source_citation: "Paris regulated taxi tariff decree (Service-Public.fr)"
+
+providers:
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "UberX"
+    vehicle_category: "economy"
+    base_fare: "3.00"
+    per_km: "1.45"
+    per_min: "0.35"
+    min_fare: "9.00"
+    booking_fee: "1.50"
+    peak_surge_low: "1.10"
+    peak_surge_high: "1.75"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.78
+
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "Uber Green"
+    vehicle_category: "eco_ev"
+    base_fare: "3.00"
+    per_km: "1.48"
+    per_min: "0.35"
+    min_fare: "9.00"
+    booking_fee: "1.50"
+    peak_surge_low: "1.10"
+    peak_surge_high: "1.70"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 4
+    features: ["eco", "cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.77
+
+  - provider_id: "bolt"
+    provider_name: "Bolt"
+    product_name: "Bolt"
+    vehicle_category: "economy"
+    base_fare: "2.80"
+    per_km: "1.35"
+    per_min: "0.32"
+    min_fare: "8.50"
+    booking_fee: "1.20"
+    peak_surge_low: "1.08"
+    peak_surge_high: "1.70"
+    offpeak_surge_low: "0.92"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.78
+
+  - provider_id: "freenow"
+    provider_name: "FREENOW"
+    product_name: "FREENOW Ride"
+    vehicle_category: "economy"
+    base_fare: "3.20"
+    per_km: "1.50"
+    per_min: "0.35"
+    min_fare: "9.50"
+    booking_fee: "1.50"
+    peak_surge_low: "1.05"
+    peak_surge_high: "1.55"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.12"
+    typical_eta_min: 5
+    features: ["cashless", "fixed_price", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.76
+
+  - provider_id: "g7"
+    provider_name: "G7 Taxi"
+    product_name: "G7 Green Taxi"
+    vehicle_category: "metered_taxi"
+    base_fare: "4.40"
+    per_km: "1.35"
+    per_min: "0.45"
+    min_fare: "10.00"
+    booking_fee: "4.00"
+    night_multiplier: "1.22"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.12"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 5
+    features: ["eco", "meter_regulated", "cashless", "advance_booking", "wheelchair"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.84
+
+traveler_tips:
+  - "Only board official 'Taxi Parisien' cabs from marked airport queues to guarantee the €56/€65 CDG flat rate."

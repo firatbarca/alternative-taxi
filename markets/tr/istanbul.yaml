@@ -1,0 +1,121 @@
+schema_version: "1.0"
+country_code: "TR"
+city_slug: "istanbul"
+city_name: "Istanbul"
+timezone: "Europe/Istanbul"
+currency: "TRY"
+distance_unit: "km"
+center_lat: 41.0082
+center_lon: 28.9784
+city_zone_radius_km: 28.0
+metro_radius_km: 60.0
+
+airports:
+  - code: "IST"
+    name: "Istanbul Airport (New)"
+    center_lat: 41.2753
+    center_lon: 28.7519
+    radius_km: 4.5
+    pickup_surcharge: "0.00"
+    notes: "Located ~42km northwest of Sultanahmet; confirm taximeter is reset at pickup and note bridge/tunnel tolls."
+  - code: "SAW"
+    name: "Sabiha Gökçen International Airport"
+    center_lat: 40.8986
+    center_lon: 29.3092
+    radius_km: 3.0
+    pickup_surcharge: "0.00"
+    notes: "Located on the Asian side; Bosphorus crossing incurs Eurasia Tunnel or bridge tolls."
+
+transit_options:
+  - line_name: "M11 Airport Metro / Havaist Bus"
+    mode: "metro"
+    price: "45.00"
+    typical_duration_min: 45
+    frequency_min: 15
+    airport_code: "IST"
+    notes: "High-speed M11 metro to Gayrettepe (~45 TRY) or Havaist shuttle (~275 TRY) with Istanbulkart."
+  - line_name: "M4 Metro (Sabiha Gökçen → Kadıköy)"
+    mode: "metro"
+    price: "27.00"
+    typical_duration_min: 52
+    frequency_min: 10
+    airport_code: "SAW"
+    notes: "Direct metro from SAW terminal to Kadıköy ferry/Marmaray hub."
+  - line_name: "Istanbul Metro / Tram (Istanbulkart)"
+    mode: "metro"
+    price: "27.00"
+    typical_duration_min: 24
+    frequency_min: 5
+    notes: "Standard single-boarding urban transit fare."
+
+regulated_taxi:
+  authority_name: "Istanbul Metropolitan Municipality (İBB UKOME)"
+  flag_drop: "42.00"
+  included_distance_km: 0.0
+  t1_per_km: "28.00"
+  t2_per_km: "28.00"
+  waiting_per_hour: "350.00"
+  night_start_hour: 0
+  night_end_hour: 0
+  sunday_uses_night_tariff: false
+  holiday_uses_night_tariff: false
+  unified_city_zone: true
+  source_citation: "İBB UKOME Istanbul Yellow Taxi (Sarı Taksi) regulated tariff"
+
+providers:
+  - provider_id: "bitaksi"
+    provider_name: "BiTaksi"
+    product_name: "Sarı Taksi (Yellow Metered)"
+    vehicle_category: "metered_taxi"
+    base_fare: "42.00"
+    per_km: "28.00"
+    per_min: "2.50"
+    min_fare: "135.00"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.15"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.08"
+    typical_eta_min: 5
+    features: ["meter_regulated", "cashless", "pet_friendly"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.84
+
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "Uber Sarı Taksi"
+    vehicle_category: "metered_taxi"
+    base_fare: "42.00"
+    per_km: "28.00"
+    per_min: "2.50"
+    min_fare: "135.00"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.18"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.10"
+    typical_eta_min: 5
+    features: ["meter_regulated", "cashless"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.82
+
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "Turkuaz Taksi (Comfort)"
+    vehicle_category: "comfort"
+    base_fare: "48.30"
+    per_km: "32.20"
+    per_min: "2.90"
+    min_fare: "155.00"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.18"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.10"
+    typical_eta_min: 7
+    features: ["meter_regulated", "cashless"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.80
+
+traveler_tips:
+  - "Istanbul has a single 24/7 taximeter rate (no night surcharge). Always request via BiTaksi or Uber for digital route tracking."

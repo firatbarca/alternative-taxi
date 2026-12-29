@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=75.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Alternative-Taxi"
+version = "0.2.0"
+description = "Compare available ride-hailing, taxi, and transit options for your trip anywhere in the world—with Fair-Fare Shield protection, interactive maps, partner links, and an Admin Control Plane (Poland pilot)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "Firat Barca", email = "firat.barca@hotmail.com" }]
+
+[project.urls]
+Homepage = "https://firatbarca.com"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q --strict-markers"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+exclude = ["backend/db/migrations"]
+
+[[tool.mypy.overrides]]
+module = ["shapely.*", "holidays.*", "keyring.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = ["backend/db/migrations", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "N", "W"]
+ignore = ["S101"] # Allow assert in tests; scoped below
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S107"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "backend/db/migrations", ".venv"]
+skips = []

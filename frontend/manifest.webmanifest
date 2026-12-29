@@ -1,0 +1,17 @@
+{
+  "name": "Alternative Taxi Global",
+  "short_name": "AltTaxi",
+  "description": "Compare ride-hailing and regulated taxi fares globally with Fair-Fare Shield protection.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c1117",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

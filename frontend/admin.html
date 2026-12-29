@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script nonce="{{CSP_NONCE}}">
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>Admin Control Plane — Alternative Taxi Global</title>
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+  <!-- Auth Gate -->
+  <section id="auth-gate" class="auth-gate" aria-labelledby="auth-heading">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="/static/icon.svg" alt="" width="38" height="38">
+        <div>
+          <h1 id="auth-heading">Administrator Control Plane</h1>
+          <p>Alternative Taxi Global · Protected by constant-time token verification</p>
+        </div>
+      </div>
+      <form id="auth-form" class="stack-form">
+        <div class="field">
+          <label for="admin-token-input">Administrator API Token</label>
+          <input
+            id="admin-token-input"
+            type="password"
+            required
+            minlength="32"
+            autocomplete="off"
+            placeholder="Paste ADMIN_API_TOKEN (32+ chars)"
+          >
+        </div>
+        <p id="auth-error" class="error-box" role="alert" hidden></p>
+        <div class="auth-actions">
+          <a href="/" class="btn btn-ghost">← Back to Map</a>
+          <button type="submit" class="btn btn-primary">Unlock Dashboard</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Admin Console -->
+  <div id="admin-console" class="console-shell" hidden>
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <img src="/static/icon.svg" alt="" width="30" height="30" class="brand-logo">
+        <div>
+          <span class="topbar-title">Admin Control Plane</span>
+          <span class="topbar-sub">Alternative Taxi Global</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <a href="/" class="btn btn-ghost btn-sm">Open Live Map ↗</a>
+        <button type="button" id="refresh-all-btn" class="btn btn-ghost btn-sm">↻ Refresh</button>
+        <button type="button" id="logout-btn" class="btn btn-danger-ghost btn-sm">Lock Session</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <!-- KPI Cards -->
+      <section class="kpi-grid" aria-label="System overview">
+        <div class="kpi-card">
+          <span class="kpi-label">Active Cities</span>
+          <strong class="kpi-val" id="kpi-active-markets">–</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Blocked Cities</span>
+          <strong class="kpi-val kpi-warn" id="kpi-blocked-markets">–</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Providers</span>
+          <strong class="kpi-val" id="kpi-total-providers">–</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Blocked Providers</span>
+          <strong class="kpi-val kpi-danger" id="kpi-blocked-providers">–</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Fare Reports</span>
+          <strong class="kpi-val" id="kpi-calibrations">–</strong>
+        </div>
+      </section>
+
+      <!-- Accessible Tabs (Modern Web Guidance) -->
+      <div class="tabs-shell">
+        <div class="tablist" role="tablist" aria-label="Admin sections">
+          <button type="button" role="tab" id="tab-markets" aria-selected="true" data-panel="panel-markets">
+            Markets &amp; Tariffs
+          </button>
+          <button type="button" role="tab" id="tab-importer" aria-selected="false" data-panel="panel-importer">
+            Open-Data Importer
+          </button>
+          <button type="button" role="tab" id="tab-providers" aria-selected="false" data-panel="panel-providers">
+            Providers &amp; Blocklist
+          </button>
+          <button type="button" role="tab" id="tab-settings" aria-selected="false" data-panel="panel-settings">
+            Platform Settings
+          </button>
+          <button type="button" role="tab" id="tab-calibrations" aria-selected="false" data-panel="panel-calibrations">
+            Fare Reports
+          </button>
+          <button type="button" role="tab" id="tab-audit" aria-selected="false" data-panel="panel-audit">
+            Audit Log
+          </button>
+        </div>
+
+        <!-- Panel 1: Markets -->
+        <div role="tabpanel" id="panel-markets" aria-labelledby="tab-markets" class="tabpanel">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Global City Markets</h2>
+                <p>Add new cities, edit regulated municipal tariffs, add city providers, or block cities live.</p>
+              </div>
+              <button type="button" id="add-city-btn" class="btn btn-primary">+ Add City Market</button>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="markets-caption" class="table-wrapper">
+              <table class="data-table markets-table">
+                <caption id="markets-caption" class="sr-only">Configured city markets</caption>
+                <thead>
+                  <tr>
+                    <th>City</th>
+                    <th>Country</th>
+                    <th>Currency</th>
+                    <th>Providers</th>
+                    <th>Airports</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="markets-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Open-Data Importer -->
+        <div role="tabpanel" id="panel-importer" aria-labelledby="tab-importer" class="tabpanel" hidden>
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Global Open-Data City Catalog (30+ Cities)</h2>
+                <p>One-click bulk import of municipal taxi caps, airport flat rates, and public transit benchmarks.</p>
+              </div>
+              <div class="region-actions" id="region-import-btns">
+                <button type="button" class="btn btn-primary btn-sm" data-region="Europe">+ Import Europe</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-region="North America">+ North America</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-region="Asia-Pacific">+ Asia-Pacific</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-region="Latin America">+ LATAM</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-region="Middle East">+ Middle East</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-region="Africa">+ Africa</button>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="catalog-caption" class="table-wrapper">
+              <table class="data-table catalog-table">
+                <caption id="catalog-caption" class="sr-only">Global Open-Data City Catalog</caption>
+                <thead>
+                  <tr>
+                    <th>City</th>
+                    <th>Region</th>
+                    <th>Airport</th>
+                    <th>Transit Benchmark</th>
+                    <th>Providers</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="catalog-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="json-import-box">
+              <h3>Import Custom Open-Data JSON (CC-BY-4.0 / MarketPack Array)</h3>
+              <p class="json-hint">Paste a JSON array of cities (e.g. from open municipal or airport-transit datasets). Validated strictly via Pydantic — zero external URL fetch.</p>
+              <form id="json-import-form" class="stack-form">
+                <label class="sr-only" for="json-import-textarea">Open-Data JSON array</label>
+                <textarea id="json-import-textarea" rows="5" placeholder='[{"id":"oslo","cityName":"Oslo","countryCode":"NO","currency":"NOK","timezone":"Europe/Oslo","centerLat":59.9139,"centerLon":10.7522,"officialTaxi":{"flagDrop":"60","perKm":"18"},"rideHailing":["Uber","Bolt"]}]'></textarea>
+                <div class="form-footer">
+                  <button type="submit" class="btn btn-primary btn-sm">Validate &amp; Import JSON</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Providers -->
+        <div role="tabpanel" id="panel-providers" aria-labelledby="tab-providers" class="tabpanel" hidden>
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Global Provider Kill-Switch</h2>
+                <p>Blocking a provider immediately hides its offers across every city in the live consumer app.</p>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="providers-caption" class="table-wrapper">
+              <table class="data-table providers-table">
+                <caption id="providers-caption" class="sr-only">Global ride-hailing providers</caption>
+                <thead>
+                  <tr>
+                    <th>Provider</th>
+                    <th>ID</th>
+                    <th>Coverage</th>
+                    <th>Products</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="providers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Settings -->
+        <div role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" class="tabpanel" hidden>
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Live Runtime Settings</h2>
+                <p>Changes persist in the database and take effect immediately without restarting the server.</p>
+              </div>
+            </div>
+            <form id="settings-form" class="settings-grid">
+              <label class="toggle-row">
+                <input type="checkbox" id="set-offline-mode" name="offline_mode">
+                <span>
+                  <strong>Offline Pack Mode</strong>
+                  <small>Disable outbound Photon/OSRM/Frankfurter HTTP calls and rely strictly on local Market Packs.</small>
+                </span>
+              </label>
+
+              <div class="field">
+                <label for="set-currency">Default Display Currency</label>
+                <select id="set-currency" name="default_display_currency">
+                  <option value="EUR">EUR</option>
+                  <option value="PLN">PLN</option>
+                  <option value="USD">USD</option>
+                  <option value="GBP">GBP</option>
+                  <option value="AED">AED</option>
+                  <option value="JPY">JPY</option>
+                  <option value="TRY">TRY</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="set-rate-limit">API Rate Limit (requests / min per IP)</label>
+                <input id="set-rate-limit" name="rate_limit_per_minute" type="number" min="5" max="10000" required>
+              </div>
+
+              <div class="field">
+                <label for="set-surge-threshold">Fair-Fare Surge Warning Threshold (multiplier)</label>
+                <input id="set-surge-threshold" name="surge_warning_multiplier" type="number" step="0.05" min="1.05" max="3.00" required>
+              </div>
+
+              <div class="field field-full">
+                <label for="set-banner">Global Consumer Banner Message (leave blank to hide)</label>
+                <input id="set-banner" name="maintenance_banner" type="text" maxlength="300" placeholder="e.g. Scheduled Warsaw tariff update tonight at 02:00 CET">
+              </div>
+
+              <div class="form-footer field-full">
+                <button type="submit" class="btn btn-primary">Save Live Settings</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Panel 4: Calibrations -->
+        <div role="tabpanel" id="panel-calibrations" aria-labelledby="tab-calibrations" class="tabpanel" hidden>
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Anonymous User Fare Reports</h2>
+                <p>Review crowdsourced observations and remove spam or outlier submissions.</p>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="cals-caption" class="table-wrapper">
+              <table class="data-table cals-table">
+                <caption id="cals-caption" class="sr-only">Anonymous fare reports</caption>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>City</th>
+                    <th>Provider</th>
+                    <th>Distance</th>
+                    <th>Paid</th>
+                    <th>Geohash</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="calibrations-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 5: Audit Log -->
+        <div role="tabpanel" id="panel-audit" aria-labelledby="tab-audit" class="tabpanel" hidden>
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Immutable Audit Trail</h2>
+                <p>Every create, edit, block, delete, and settings change is logged server-side.</p>
+              </div>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="audit-caption" class="table-wrapper">
+              <table class="data-table audit-table">
+                <caption id="audit-caption" class="sr-only">Administrator audit log</caption>
+                <thead>
+                  <tr>
+                    <th>Timestamp (UTC)</th>
+                    <th>Action</th>
+                    <th>Target</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Native Modal Dialog: Add / Edit City Market -->
+  <dialog id="city-dialog" closedby="any" aria-labelledby="city-dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <h1 id="city-dialog-title">Add City Market</h1>
+        <form method="dialog">
+          <button type="submit" value="cancel" class="icon-btn" aria-label="Close">✕</button>
+        </form>
+      </div>
+      <form id="city-form" class="dialog-grid">
+        <input type="hidden" id="city-mode" value="create">
+        <div class="field">
+          <label for="city-slug">City Slug (lowercase)</label>
+          <input id="city-slug" name="city_slug" type="text" required pattern="[a-z0-9\-]+" placeholder="e.g. prague">
+        </div>
+        <div class="field">
+          <label for="city-name">City Name</label>
+          <input id="city-name" name="city_name" type="text" required placeholder="e.g. Prague">
+        </div>
+        <div class="field">
+          <label for="city-country">Country Code (ISO-2)</label>
+          <input id="city-country" name="country_code" type="text" required maxlength="2" pattern="[A-Z]{2}" placeholder="CZ">
+        </div>
+        <div class="field">
+          <label for="city-currency">Currency (ISO-3)</label>
+          <input id="city-currency" name="currency" type="text" required maxlength="3" pattern="[A-Z]{3}" placeholder="CZK">
+        </div>
+        <div class="field">
+          <label for="city-tz">IANA Timezone</label>
+          <input id="city-tz" name="timezone" type="text" required placeholder="Europe/Prague">
+        </div>
+        <div class="field">
+          <label for="city-unit">Distance Unit</label>
+          <select id="city-unit" name="distance_unit">
+            <option value="km">Kilometers (km)</option>
+            <option value="mi">Miles (mi)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="city-lat">Center Latitude</label>
+          <input id="city-lat" name="center_lat" type="number" step="0.0001" min="-90" max="90" required placeholder="50.0755">
+        </div>
+        <div class="field">
+          <label for="city-lon">Center Longitude</label>
+          <input id="city-lon" name="center_lon" type="number" step="0.0001" min="-180" max="180" required placeholder="14.4378">
+        </div>
+        <div class="field">
+          <label for="city-flag">Municipal Flag Drop</label>
+          <input id="city-flag" name="flag_drop" type="number" step="0.01" min="0" required value="60.00">
+        </div>
+        <div class="field">
+          <label for="city-t1">Municipal T1 / km</label>
+          <input id="city-t1" name="t1_per_km" type="number" step="0.01" min="0.01" required value="36.00">
+        </div>
+        <div class="field">
+          <label for="city-t2">Municipal T2 (Night) / km</label>
+          <input id="city-t2" name="t2_per_km" type="number" step="0.01" min="0.01" required value="40.00">
+        </div>
+        <div class="field">
+          <label for="city-wait">Waiting / hour</label>
+          <input id="city-wait" name="waiting_per_hour" type="number" step="0.01" min="0" required value="420.00">
+        </div>
+        <div class="dialog-actions field-full">
+          <button type="button" id="cancel-city-btn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary" autofocus>Save City Market</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Add Provider Product to City -->
+  <dialog id="provider-dialog" closedby="any" aria-labelledby="prov-dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <h1 id="prov-dialog-title">Add Provider to City</h1>
+        <form method="dialog">
+          <button type="submit" value="cancel" class="icon-btn" aria-label="Close">✕</button>
+        </form>
+      </div>
+      <form id="provider-form" class="dialog-grid">
+        <input type="hidden" id="prov-city-slug">
+        <div class="field">
+          <label for="prov-id">Provider ID (slug)</label>
+          <input id="prov-id" type="text" required pattern="[a-z0-9_\-]+" placeholder="e.g. bolt">
+        </div>
+        <div class="field">
+          <label for="prov-name">Provider Name</label>
+          <input id="prov-name" type="text" required placeholder="e.g. Bolt">
+        </div>
+        <div class="field field-full">
+          <label for="prov-product">Product Name</label>
+          <input id="prov-product" type="text" required placeholder="e.g. Bolt Comfort">
+        </div>
+        <div class="field">
+          <label for="prov-base">Base Fare</label>
+          <input id="prov-base" type="number" step="0.01" min="0" required value="5.00">
+        </div>
+        <div class="field">
+          <label for="prov-km">Per km</label>
+          <input id="prov-km" type="number" step="0.01" min="0" required value="2.20">
+        </div>
+        <div class="field">
+          <label for="prov-min">Per minute</label>
+          <input id="prov-min" type="number" step="0.01" min="0" required value="0.40">
+        </div>
+        <div class="field">
+          <label for="prov-minfare">Minimum Fare</label>
+          <input id="prov-minfare" type="number" step="0.01" min="0" required value="14.00">
+        </div>
+        <div class="field field-full">
+          <label for="prov-category">Vehicle Category</label>
+          <select id="prov-category">
+            <option value="economy">Economy</option>
+            <option value="comfort">Comfort</option>
+            <option value="eco_ev">Eco / EV</option>
+            <option value="metered_taxi">Metered Taxi</option>
+            <option value="xl_van">XL / Van</option>
+            <option value="women_only">Women Only</option>
+            <option value="wheelchair">Wheelchair Accessible</option>
+          </select>
+        </div>
+        <div class="dialog-actions field-full">
+          <button type="button" id="cancel-prov-btn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary" autofocus>Add Provider Product</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" nonce="{{CSP_NONCE}}" src="/static/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+schema_version: "1.0"
+country_code: "JP"
+city_slug: "tokyo"
+city_name: "Tokyo"
+timezone: "Asia/Tokyo"
+currency: "JPY"
+distance_unit: "km"
+center_lat: 35.6762
+center_lon: 139.6503
+city_zone_radius_km: 20.0
+metro_radius_km: 65.0
+
+airports:
+  - code: "HND"
+    name: "Tokyo Haneda Airport"
+    center_lat: 35.5494
+    center_lon: 139.7798
+    radius_km: 3.5
+    pickup_surcharge: "0.00"
+    flat_rate_to_center: "7800.00"
+    notes: "Fixed-fare taxi zones from Haneda to central Tokyo wards start around ¥6,600–¥8,900 (+ expressway tolls)."
+  - code: "NRT"
+    name: "Narita International Airport"
+    center_lat: 35.7720
+    center_lon: 140.3929
+    radius_km: 4.0
+    pickup_surcharge: "0.00"
+    flat_rate_to_center: "26000.00"
+    notes: "Narita is ~65km from central Tokyo; express trains (Narita Express / Skyliner) are far cheaper."
+
+transit_options:
+  - line_name: "Keikyu Airport Line / Tokyo Monorail"
+    mode: "rail"
+    price: "520.00"
+    typical_duration_min: 30
+    frequency_min: 8
+    airport_code: "HND"
+    notes: "Fast rail from Haneda directly to Shinagawa / Hamamatsucho (Suica/PASMO tap)."
+  - line_name: "Narita Express / Keisei Skyliner"
+    mode: "rail"
+    price: "2580.00"
+    typical_duration_min: 44
+    frequency_min: 20
+    airport_code: "NRT"
+    notes: "Keisei Skyliner reaches Ueno in ~41 min for ¥2,580 — saves >¥23,000 vs taxi."
+  - line_name: "Tokyo Metro / JR Yamanote"
+    mode: "metro"
+    price: "210.00"
+    typical_duration_min: 20
+    frequency_min: 4
+    notes: "IC card (Suica / PASMO) urban metro ride."
+
+regulated_taxi:
+  authority_name: "Tokyo Hire-Taxi Association (MLIT)"
+  flag_drop: "500.00"
+  included_distance_km: 1.096
+  t1_per_km: "392.00"
+  t2_per_km: "470.00"
+  waiting_per_hour: "3790.00"
+  night_start_hour: 22
+  night_end_hour: 5
+  sunday_uses_night_tariff: false
+  holiday_uses_night_tariff: false
+  unified_city_zone: true
+  source_citation: "Tokyo 23 Wards regulated taxi meter tariff (¥500 / 1.096km + ¥100 / 255m)"
+
+providers:
+  - provider_id: "go_japan"
+    provider_name: "GO Taxi"
+    product_name: "GO Regulated Taxi"
+    vehicle_category: "metered_taxi"
+    base_fare: "500.00"
+    per_km: "392.00"
+    per_min: "30.00"
+    min_fare: "1000.00"
+    booking_fee: "500.00"
+    night_multiplier: "1.20"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.10"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 4
+    features: ["meter_regulated", "cashless", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.86
+
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "Uber Taxi Tokyo"
+    vehicle_category: "metered_taxi"
+    base_fare: "500.00"
+    per_km: "392.00"
+    per_min: "30.00"
+    min_fare: "1100.00"
+    booking_fee: "500.00"
+    night_multiplier: "1.20"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.15"
+    offpeak_surge_low: "0.98"
+    offpeak_surge_high: "1.08"
+    typical_eta_min: 5
+    features: ["meter_regulated", "cashless", "foreign_language_driver"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.84
+
+traveler_tips:
+  - "Tokyo taxi doors open automatically—do not pull them open manually. Tipping is not expected in Japan."

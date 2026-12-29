@@ -1,0 +1,321 @@
+schema_version: "1.0"
+country_code: "PL"
+city_slug: "warsaw"
+city_name: "Warsaw"
+timezone: "Europe/Warsaw"
+currency: "PLN"
+distance_unit: "km"
+center_lat: 52.2297
+center_lon: 21.0122
+city_zone_radius_km: 15.0
+metro_radius_km: 50.0
+
+airports:
+  - code: "WAW"
+    name: "Warsaw Chopin Airport"
+    center_lat: 52.1657
+    center_lon: 20.9671
+    radius_km: 2.5
+    pickup_surcharge: "0.00"
+    notes: "Recommended official airport taxi partners (Ele Taxi, iTaxi, Uber Airport) operate from Arrivals level."
+  - code: "WMI"
+    name: "Warsaw Modlin Airport"
+    center_lat: 52.4511
+    center_lon: 20.6518
+    radius_km: 3.0
+    pickup_surcharge: "15.00"
+    flat_rate_to_center: "199.00"
+    notes: "Located ~38km north of central Warsaw; fixed transfer rates often beat metered fares."
+
+transit_options:
+  - line_name: "SKM S2 / RL Airport Train"
+    mode: "rail"
+    price: "4.40"
+    typical_duration_min: 22
+    frequency_min: 15
+    airport_code: "WAW"
+    notes: "Direct train from Chopin Airport to Warszawa Centralna using standard 75-min ZTM Zone 1 ticket."
+  - line_name: "Koleje Mazowieckie + Shuttle"
+    mode: "rail"
+    price: "22.40"
+    typical_duration_min: 55
+    frequency_min: 45
+    airport_code: "WMI"
+    notes: "Combined Modlin Airport shuttle bus + KM regional train ticket to central Warsaw."
+  - line_name: "ZTM Metro / Tram / Bus (75-min)"
+    mode: "metro"
+    price: "4.40"
+    typical_duration_min: 25
+    frequency_min: 5
+    notes: "Standard Warsaw Zone 1 single ticket valid on Metro M1/M2, trams, and buses."
+
+regulated_taxi:
+  authority_name: "Rada m.st. Warszawy"
+  flag_drop: "10.00"
+  included_distance_km: 0.0
+  t1_per_km: "5.00"
+  t2_per_km: "7.50"
+  waiting_per_hour: "50.00"
+  night_start_hour: 22
+  night_end_hour: 6
+  sunday_uses_night_tariff: true
+  holiday_uses_night_tariff: true
+  unified_city_zone: true
+  source_citation: "Warsaw City Council maximum municipal taxi tariff resolution (warszawa19115.pl)"
+
+providers:
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "UberX"
+    vehicle_category: "economy"
+    base_fare: "5.00"
+    per_km: "2.10"
+    per_min: "0.45"
+    min_fare: "14.00"
+    booking_fee: "2.50"
+    airport_surcharge: "7.00"
+    peak_surge_low: "1.10"
+    peak_surge_high: "1.75"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 4
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.78
+
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "Uber Green"
+    vehicle_category: "eco_ev"
+    base_fare: "5.50"
+    per_km: "2.25"
+    per_min: "0.45"
+    min_fare: "15.00"
+    booking_fee: "2.50"
+    airport_surcharge: "7.00"
+    peak_surge_low: "1.10"
+    peak_surge_high: "1.70"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 5
+    features: ["eco", "cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.76
+
+  - provider_id: "uber"
+    provider_name: "Uber"
+    product_name: "Uber Comfort"
+    vehicle_category: "comfort"
+    base_fare: "7.00"
+    per_km: "2.65"
+    per_min: "0.55"
+    min_fare: "20.00"
+    booking_fee: "2.50"
+    airport_surcharge: "7.00"
+    peak_surge_low: "1.05"
+    peak_surge_high: "1.60"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 5
+    features: ["cashless", "fixed_price", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.76
+
+  - provider_id: "bolt"
+    provider_name: "Bolt"
+    product_name: "Bolt"
+    vehicle_category: "economy"
+    base_fare: "4.50"
+    per_km: "1.95"
+    per_min: "0.42"
+    min_fare: "13.00"
+    booking_fee: "2.00"
+    airport_surcharge: "6.00"
+    peak_surge_low: "1.08"
+    peak_surge_high: "1.70"
+    offpeak_surge_low: "0.92"
+    offpeak_surge_high: "1.12"
+    typical_eta_min: 3
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.78
+
+  - provider_id: "bolt"
+    provider_name: "Bolt"
+    product_name: "Bolt Women for Women"
+    vehicle_category: "women_only"
+    base_fare: "5.00"
+    per_km: "2.05"
+    per_min: "0.45"
+    min_fare: "14.00"
+    booking_fee: "2.00"
+    airport_surcharge: "6.00"
+    peak_surge_low: "1.05"
+    peak_surge_high: "1.55"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 7
+    features: ["female_driver", "cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.74
+
+  - provider_id: "bolt"
+    provider_name: "Bolt"
+    product_name: "Bolt Pets"
+    vehicle_category: "pet_friendly"
+    base_fare: "7.50"
+    per_km: "2.25"
+    per_min: "0.45"
+    min_fare: "18.00"
+    booking_fee: "2.00"
+    airport_surcharge: "6.00"
+    peak_surge_low: "1.05"
+    peak_surge_high: "1.55"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 8
+    features: ["pet_friendly", "cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.74
+
+  - provider_id: "freenow"
+    provider_name: "FREENOW"
+    product_name: "FREENOW Lite"
+    vehicle_category: "economy"
+    base_fare: "5.50"
+    per_km: "2.20"
+    per_min: "0.45"
+    min_fare: "15.00"
+    booking_fee: "2.50"
+    airport_surcharge: "6.00"
+    peak_surge_low: "1.05"
+    peak_surge_high: "1.55"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.15"
+    typical_eta_min: 5
+    features: ["cashless", "fixed_price", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.75
+
+  - provider_id: "itaxi"
+    provider_name: "iTaxi"
+    product_name: "iTaxi Standard"
+    vehicle_category: "metered_taxi"
+    base_fare: "9.00"
+    per_km: "3.40"
+    per_min: "0.25"
+    min_fare: "18.00"
+    night_multiplier: "1.50"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.15"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 6
+    features: ["cashless", "advance_booking", "meter_regulated", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.82
+
+  - provider_id: "ecocar"
+    provider_name: "EcoCar"
+    product_name: "EcoCar Hybrid"
+    vehicle_category: "eco_ev"
+    base_fare: "8.00"
+    per_km: "3.10"
+    per_min: "0.20"
+    min_fare: "16.00"
+    night_multiplier: "1.50"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.10"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 7
+    features: ["eco", "cashless", "advance_booking"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.80
+
+  - provider_id: "taxi_polska"
+    provider_name: "Taxi Polska"
+    product_name: "Taxi Polska Kombi / Van"
+    vehicle_category: "estate_kombi"
+    base_fare: "9.00"
+    per_km: "3.50"
+    per_min: "0.20"
+    min_fare: "20.00"
+    night_multiplier: "1.50"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.10"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 8
+    features: ["pet_friendly", "foreign_language_driver", "wheelchair", "advance_booking", "cashless"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.78
+
+  - provider_id: "optitaxi"
+    provider_name: "OptiTaxi"
+    product_name: "OptiTaxi Standard"
+    vehicle_category: "economy"
+    base_fare: "8.00"
+    per_km: "2.95"
+    per_min: "0.20"
+    min_fare: "16.00"
+    night_multiplier: "1.45"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.10"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 8
+    features: ["cashless", "fixed_price"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.76
+
+  - provider_id: "zamiast_taksometru"
+    provider_name: "Zamiast Taksometru"
+    product_name: "Fixed Negotiated Ride"
+    vehicle_category: "economy"
+    base_fare: "6.00"
+    per_km: "2.60"
+    per_min: "0.15"
+    min_fare: "15.00"
+    peak_surge_low: "0.95"
+    peak_surge_high: "1.15"
+    offpeak_surge_low: "0.90"
+    offpeak_surge_high: "1.05"
+    typical_eta_min: 9
+    features: ["fixed_price", "price_negotiation"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.70
+
+  - provider_id: "vooom"
+    provider_name: "Vooom"
+    product_name: "Vooom Mobility Estimate"
+    vehicle_category: "eco_ev"
+    base_fare: "5.50"
+    per_km: "2.35"
+    per_min: "0.35"
+    min_fare: "14.00"
+    peak_surge_low: "1.00"
+    peak_surge_high: "1.30"
+    offpeak_surge_low: "0.95"
+    offpeak_surge_high: "1.10"
+    typical_eta_min: 6
+    features: ["eco", "cashless"]
+    booking_mode: "deep_link"
+    source_type: "algorithmic_estimate"
+    confidence_score: 0.68
+
+traveler_tips:
+  - "All licensed Warsaw taxis must display their price list on the rear passenger window."
+  - "During rain or Friday/Saturday nights, regulated taxis (iTaxi/EcoCar) can beat Uber/Bolt surge fares."

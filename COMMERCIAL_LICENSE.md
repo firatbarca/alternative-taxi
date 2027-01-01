@@ -14,7 +14,7 @@ You need a Commercial License if you want to:
 ## What Stays Outside the Open-Source License
 
 - **Trademarks & Brand Assets:** The "Alternative-Taxi" name, logo, domain, and official app store identities are reserved and are not licensed under AGPL-3.0.
-- **Proprietary Commercial Data & Hosted Infrastructure:** Private calibration datasets, live commercial B2B partner credentials, and hosted production environments are not included in the open-source distribution.
+- **Proprietary Commercial Data & Hosted Infrastructure:** Private calibration datasets, any third-party API credentials, and hosted production environments are not included in the open-source distribution.
 
 ## Contact
 

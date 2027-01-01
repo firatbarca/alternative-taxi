@@ -10,7 +10,7 @@
 - **Full-Bleed Interactive Map UX & Admin Control Plane:** Self-hosted Leaflet map with OpenStreetMap tiles, click-to-pin pickup/dropoff, live OSRM routes, City Zone I & Airport geofences, and a token-authenticated `/admin` dashboard to add, edit, block, or remove cities, providers, and live settings.
 - **Fair-Fare Shield + Public Transit Benchmarks:** Estimates the regulated maximum taxi fare (including day/night/holiday/out-of-city zone rules and airport flat rates where configured) alongside airport/urban public transit benchmarks.
 - **Dual-Currency Display:** Displays fares in local currency alongside the user's preferred home currency (e.g., `PLN` + `EUR`/`USD`/`GBP`) using cached ECB/Frankfurter rates.
-- **No Unauthorized Scraping:** Combines Market Packs, an optional **Mozio v2** adapter (the only live partner integration today), and allowlisted universal/deep links.
+- **No Unauthorized Scraping:** Combines Market Packs, an optional **Mozio v2** adapter (the only live API integration today; off unless you supply your own API key), and allowlisted universal/deep links.
 - **Dual-Mode & Offline Ready:** Run locally on `127.0.0.1` with SQLite + OS Keyring (including `OFFLINE_MODE=true` for airport landings without roaming) or deploy in `cloud` mode with PostgreSQL/PostGIS and KMS.
 
 ---
@@ -19,7 +19,7 @@
 
 - **Python 3.11 or 3.12** (recommended: 3.12)
 - **Required for startup:** `WATCH_PAIRING_TOKEN` (min 32 chars) and `NOMINATIM_CONTACT_EMAIL`
-- **Optional (enables live Mozio quotes):** `MOZIO_API_KEY` ([Mozio Partner Portal](https://www.mozio.com/))
+- **Optional (enables live Mozio quotes):** `MOZIO_API_KEY` ([Mozio website](https://www.mozio.com/))
 - **Optional (enables the `/admin` dashboard):** `ADMIN_API_TOKEN` (min 32 chars)
 
 ## 2. Environment Setup
@@ -80,8 +80,8 @@ To add a new city anywhere in the world:
 
 ## 7. Known Limitations per Integration Tier
 
-- **Tier 1 (Mozio):** Optional live quotes; requires an approved partner API key. Offers link to the Mozio website, not to a specific booking.
-- **Tier 2 (Direct Regional Fleets, planned):** Not implemented; requires bilateral partner agreements (e.g., iTaxi, OptiTaxi, Curb).
+- **Tier 1 (Mozio):** Optional live quotes; requires your own API key from Mozio. Offers link to the Mozio website, not to a specific booking.
+- **Tier 2 (Direct Regional Fleets, planned):** Not implemented; would require agreements with fleet operators. No such agreements exist today.
 - **Tier 3 (Market Pack Tariff Engine):** Works offline. Ride-hailing prices and regulated taxi maximums are both estimates from unverified Market Pack figures.
 - **Tier 4 (Deep-Link Handoff):** Uber and Lyft support coordinate prefill; closed apps (Bolt, FreeNow, Grab, Careem) open via allowlisted universal links.
 
@@ -103,3 +103,9 @@ See [SECURITY.md](SECURITY.md) for the full threat model and responsible disclos
 
 - **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) and [CLA.md](CLA.md). All PR contributors must accept the CLA and pass CI (`pytest`, `mypy --strict`, `bandit`, `ruff`, `pip-audit`, TruffleHog).
 - **Dual License:** **AGPL-3.0-or-later** ([LICENSE](LICENSE)), which permits commercial use under its terms, or a separate Commercial License for use without those obligations. See [LICENSING.md](LICENSING.md) and [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md). Trademarks and brand assets are reserved.
+
+## 11. Trademarks and Non-Affiliation
+
+Alternative-Taxi is an independent project with no commercial partners. It is not affiliated with, endorsed by, sponsored by, or officially connected to any ride-hailing, taxi, transit, mapping, booking, or payment company, or any public authority, named or linked in this repository or the application, including Uber, Bolt, FreeNow, Lyft, and Mozio.
+
+All product names, company names, logos, and trademarks belong to their respective owners. They are used only to identify the services being compared or linked to. Fares and availability shown here are estimates and are not offers or quotes from those companies unless the application explicitly says so.

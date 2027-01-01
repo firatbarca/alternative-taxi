@@ -82,7 +82,7 @@ providers:
 
   - provider_id: "ittaxi"
     provider_name: "itTaxi"
-    product_name: "itTaxi Official"
+    product_name: "itTaxi"
     vehicle_category: "metered_taxi"
     base_fare: "3.50"
     per_km: "1.30"

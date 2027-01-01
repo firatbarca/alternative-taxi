@@ -130,30 +130,6 @@ const CITY_PRESETS = {
   ],
 };
 
-const PROVIDER_COLORS = {
-  uber: "#111827",
-  bolt: "#16a34a",
-  freenow: "#dc2626",
-  itaxi: "#d97706",
-  ecocar: "#0d9488",
-  taxi_polska: "#2563eb",
-  optitaxi: "#4f46e5",
-  mojataxi: "#7c3aed",
-  cab4you: "#0284c7",
-  zamiast_taksometru: "#059669",
-  vooom: "#0891b2",
-  lyft: "#db2777",
-  curb: "#ca8a04",
-  careem: "#15803d",
-  yango: "#ea580c",
-  g7: "#1e3a8a",
-  addison_lee: "#334155",
-  ittaxi: "#0f766e",
-  go_japan: "#1d4ed8",
-  bitaksi: "#b45309",
-  mozio: "#6d28d9",
-};
-
 const FAIR_STATUS_META = {
   below_cap: { label: "Below Cap", cls: "badge-good" },
   within_cap: { label: "Fair Price", cls: "badge-good" },
@@ -730,7 +706,6 @@ function renderOffers(response) {
 
     const avatar = document.createElement("div");
     avatar.className = "provider-avatar";
-    avatar.style.backgroundColor = PROVIDER_COLORS[offer.provider_id] || "#334155";
     avatar.textContent = offer.provider_name.slice(0, 2).toUpperCase();
 
     const meta = document.createElement("div");
@@ -802,7 +777,7 @@ function renderOffers(response) {
       link.href = offer.deep_link;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = "Book ↗";
+      link.textContent = "Visit ↗";
       actions.appendChild(link);
     }
 

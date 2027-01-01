@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "Alternative-Taxi"
 version = "0.2.0"
-description = "Compare available ride-hailing, taxi, and transit options for your trip anywhere in the world—with Fair-Fare Shield protection, interactive maps, partner links, and an Admin Control Plane (Poland pilot)."
+description = "Compare available ride-hailing, taxi, and transit options for your trip anywhere in the world—with Fair-Fare Shield protection, interactive maps, provider links, and an Admin Control Plane (Poland pilot)."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "AGPL-3.0-or-later" }

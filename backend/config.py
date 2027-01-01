@@ -44,7 +44,7 @@ class Settings(BaseSettings):
     database_url: str | None = None
     encryption_key: SecretStr | None = None
 
-    # Optional external B2B partner & routing credentials
+    # Optional external quote API & routing credentials
     mozio_api_key: SecretStr | None = None
     mozio_base_url: str = "https://api-testing.mozio.com"
     routing_provider: str = "osrm"

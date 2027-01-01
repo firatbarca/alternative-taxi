@@ -8,4 +8,4 @@
   - Never commit `.env` or real secrets.
   - All outbound HTTP calls MUST go through `backend/security/http.py` (`safe_get`/`safe_post`) with explicit `ALLOWED_HOSTS` and SSRF private-IP checks.
   - All deep-links MUST pass `shared/deeplink.py` (`validate_deep_link`).
-  - No unauthorized scraping adapters — supply must be B2B API, direct partner, Market Pack, or verified deep-link.
+  - No unauthorized scraping adapters — supply must be authorized API, Market Pack, or verified deep-link.

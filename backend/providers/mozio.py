@@ -96,7 +96,7 @@ class MozioProvider(SupplyProvider):
                 amount = Decimal(str(price_raw)).quantize(Decimal("0.01"))
                 steps = item.get("steps", [])
                 vehicle_name = "Private Transfer"
-                provider_label = "Mozio Partner"
+                provider_label = "Mozio"
                 if isinstance(steps, list) and steps and isinstance(steps[0], dict):
                     details = steps[0].get("details", {})
                     if isinstance(details, dict):

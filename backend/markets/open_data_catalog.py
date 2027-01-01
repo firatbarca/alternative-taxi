@@ -109,7 +109,7 @@ OPEN_DATA_CATALOG: list[OpenDataCitySeed] = [
         35,
         (("bolt", "Bolt", "Bolt"), ("uber", "Uber", "Uber Airport / UberX")),
         "Prague City Hall (Magistrát hl. m. Prahy)",
-        "Uber Airport is the official Prague airport operator with fixed kiosks at arrivals.",
+        "Check the Prague airport website for current taxi operators and pickup points.",
     ),
     OpenDataCitySeed(
         "Europe",

@@ -18,9 +18,9 @@ Security and privacy are baseline architectural invariants across every layer of
 | **Weak local encryption** | Predictable keys derived from hostname (`platform.node()`) | Random 256-bit Fernet keys stored in OS-native secure storage (`keyring`: macOS Keychain, Windows DPAPI, Linux Secret Service) or injected via KMS/Secret Manager in cloud mode. SQLite files receive `0600` permissions immediately upon creation. |
 | **Insecure network binding** | Local backend accidentally exposed on LAN (`0.0.0.0`) | Startup invariant in `backend/config.py` refuses to start in `local` mode unless host is `127.0.0.1` or `::1`. CORS never permits `*`. |
 | **Watch companion spoofing** | Rogue local process queries `/v1/watch/` endpoints | Constant-time token verification (`hmac.compare_digest`) against a minimum 32-char pairing token on every `/v1/watch/` request; watch stores no persistent route history. |
-| **API bill exhaustion / DoS** | High-volume automated requests hitting upstream geocoding/partner APIs | Sliding-window per-client rate limiter + per-provider async timeouts + circuit breakers. |
+| **API bill exhaustion / DoS** | High-volume automated requests hitting upstream geocoding/quote APIs | Sliding-window per-client rate limiter + per-provider async timeouts + circuit breakers. |
 | **Dependency supply-chain CVE** | Vulnerable or unpinned third-party library | Exact version pinning in `requirements.txt`, `pip-audit`, `bandit`, `mypy --strict`, and `ruff` enforced on every PR. |
-| **Legal / ToS / GDPR non-compliance** | Unauthorized scraping of ride-hailing apps in EU/global markets | Unauthorized scraping ("Level B") is prohibited. Supply comes strictly from authorized B2B aggregators (currently Mozio), direct fleet partners, regulated municipal Market Packs, and compliant deep links. |
+| **Legal / ToS / GDPR non-compliance** | Unauthorized scraping of ride-hailing apps in EU/global markets | Unauthorized scraping ("Level B") is prohibited. Supply comes strictly from APIs used with the operator's own credentials (currently only an optional Mozio adapter), Market Pack estimates, and allowlisted deep links. |
 
 ---
 
@@ -36,7 +36,7 @@ Security and privacy are baseline architectural invariants across every layer of
 
 - **Geocoding / Routing (when `OFFLINE_MODE=false`):** Only the query string or origin/destination coordinates needed to resolve a route are sent to the configured geocoder/router (default: OSM Photon + OSRM). No user identifiers are attached.
 - **FX Conversion (when `OFFLINE_MODE=false`):** Daily currency exchange rates are fetched from `api.frankfurter.dev` (zero user data sent).
-- **B2B Aggregators (when enabled via API key):** Only trip coordinates, passenger count, and pickup timestamp are sent to approved partners (currently only Mozio) over TLS 1.2+.
+- **B2B Aggregators (when enabled via API key):** Only trip coordinates, passenger count, and pickup timestamp are sent to the configured provider (currently only Mozio) over TLS 1.2+.
 - **Offline Mode (`OFFLINE_MODE=true`):** Zero outbound network requests are made; all estimates come strictly from local Market Packs.
 
 ---
@@ -45,7 +45,7 @@ Security and privacy are baseline architectural invariants across every layer of
 
 - **Market Pack estimates vs. live dynamic surge:** Ride-hailing apps (Uber, Bolt, Grab, etc.) use proprietary real-time dynamic pricing. Market Pack estimates show estimated ranges and estimated municipal maximums, not guaranteed checkout prices. The bundled figures have not been independently verified.
 - **Local single-user threat model:** Running in `local` mode does not protect against malware or privileged attackers already running under the same OS user account.
-- **B2B partner availability:** Live Mozio quotes require approved partner credentials; without them, the engine falls back to Market Pack estimates + allowlisted deep links.
+- **Live quote availability:** Live Mozio quotes require your own Mozio API credentials; without them, the engine falls back to Market Pack estimates + allowlisted deep links.
 - **DNS rebinding window:** While DNS results are validated against private IP ranges before connecting, cloud deployments should additionally enforce egress firewall rules at the VPC/container layer.
 
 ---
@@ -64,5 +64,5 @@ We aim to acknowledge reports within 48 hours and publish a fix or mitigation gu
 ## 6. Out of Scope
 
 - Physical compromise of an unlocked device or rooted/jailbroken mobile OS.
-- Vulnerabilities within third-party provider mobile apps or external partner infrastructure.
+- Vulnerabilities within third-party provider mobile apps or external provider infrastructure.
 - Social engineering or phishing attacks against end users.

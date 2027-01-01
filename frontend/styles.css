@@ -702,6 +702,15 @@ body {
   gap: 0.65rem;
 }
 
+.legal-note {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
 .offer-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -750,6 +759,7 @@ body {
   place-items: center;
   font-weight: 800;
   font-size: 0.82rem;
+  background: #334155; /* neutral: never mimic provider brand colours */
   color: #ffffff;
   flex-shrink: 0;
 }

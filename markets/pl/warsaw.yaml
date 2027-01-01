@@ -17,7 +17,7 @@ airports:
     center_lon: 20.9671
     radius_km: 2.5
     pickup_surcharge: "0.00"
-    notes: "Recommended official airport taxi partners (Ele Taxi, iTaxi, Uber Airport) operate from Arrivals level."
+    notes: "Use the signposted taxi ranks at Arrivals level and check the airport website for current operators."
   - code: "WMI"
     name: "Warsaw Modlin Airport"
     center_lat: 52.4511

@@ -8,7 +8,7 @@ All contributors must agree to [CLA.md](CLA.md) before a Pull Request can be mer
 
 ## Security & Legal Rules (Non-Negotiable)
 
-1. **Zero Unauthorized Scraping:** Do not submit scrapers targeting Uber, Bolt, FreeNow, Grab, or other ride-hailing platforms. All supply must come from authorized B2B/partner APIs, official municipal open data, declarative Market Packs, or allowlisted deep links.
+1. **Zero Unauthorized Scraping:** Do not submit scrapers targeting Uber, Bolt, FreeNow, Grab, or other ride-hailing platforms. All supply must come from APIs you are authorized to use, official municipal open data, declarative Market Packs, or allowlisted deep links.
 2. **Never Commit Secrets:** Never commit `.env`, API keys, tokens, or real user data.
 3. **SSRF & URL Allowlists:** Any new outbound HTTP integration must go through `backend/security/http.py` (`ALLOWED_HOSTS` + `safe_get`/`safe_post`). Any new deep-link host must be registered in `shared/deeplink.py`.
 4. **Zero `innerHTML`:** Frontend code must build DOM nodes safely via `document.createElement` and `textContent`.

@@ -68,7 +68,7 @@ class OfferAggregator:
             if maybe_transit:
                 transit_benchmarks.extend(maybe_transit)
 
-        # Re-classify external partner offers (e.g. Mozio) against local regulated cap
+        # Re-classify external API offers (e.g. Mozio) against local regulated cap
         if shield and shield.regulated_max_fare is not None:
             reclassified: list[TaxiOffer] = []
             for offer in combined_offers:

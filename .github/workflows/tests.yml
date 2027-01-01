@@ -2,23 +2,7 @@ name: Tests
 
 on:
   push:
-    paths:
-      - "backend/**"
-      - "shared/**"
-      - "markets/**"
-      - "tests/**"
-      - "requirements*.txt"
-      - "pyproject.toml"
-      - ".github/workflows/tests.yml"
   pull_request:
-    paths:
-      - "backend/**"
-      - "shared/**"
-      - "markets/**"
-      - "tests/**"
-      - "requirements*.txt"
-      - "pyproject.toml"
-      - ".github/workflows/tests.yml"
 
 jobs:
   pytest:
